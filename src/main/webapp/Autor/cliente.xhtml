@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Cliente</title>
+        
+        <f:metadata>
+            <f:event type="preRenderView" listener="#{clienteMB.loadData()}"/>
+        </f:metadata>
+
+        <style>
+            .menu-container {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                border-bottom: 1px solid #ccc;
+                background-color: #f5f5f5;
+            }
+
+            .menu-container > div {
+                flex: 1;
+                text-align: center;
+                padding: 10px 0;
+                border-right: 1px solid #ccc;
+            }
+
+            .menu-container > div:last-child {
+                border-right: none;
+            }
+        </style>
+    </h:head>
+    <h:body>
+  
+        <h:form>
+                <!-- Incluir el menú -->
+            <div class="menu-container">
+                <div><ui:include src="/Templates/menu.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_c.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_e.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_g.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_l.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_p.xhtml" /></div>
+            </div>
+                
+            <!-- Formulario de Cliente -->
+            <center>
+                <p:panelGrid >                  
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Nombre" />
+                        </p:column>
+                        <p:column>
+                            <p:inputText value="#{clienteMB.cliente.nombre}" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Apellido" />
+                        </p:column>
+                        <p:column>
+                            <p:inputText value="#{clienteMB.cliente.apellido}" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="DPI" />
+                        </p:column>
+                        <p:column>
+                            <p:inputText value="#{clienteMB.cliente.dpi}" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Teléfono" />
+                        </p:column>
+                        <p:column>
+                            <p:inputText value="#{clienteMB.cliente.telefono}" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Dirección" />
+                        </p:column>
+                        <p:column>
+                            <p:inputText value="#{clienteMB.cliente.direccion}" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Correo" />
+                        </p:column>
+                        <p:column>
+                            <p:inputText value="#{clienteMB.cliente.email}" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Fecha de Registro" />
+                        </p:column>
+                        <p:column>
+                            <p:calendar value="#{clienteMB.cliente.fechaRegistro}" pattern="dd/MM/yyyy" size="20" placeholder="(Registro)" locale="es" navigator="true" style="font-size: 12px !important;" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column colspan="2" style="text-align: center;">
+                            <p:commandButton id="b_guardar" value="Guardar" action="#{clienteMB.addCliente()}" style="width: 100px;" update="@all" />
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </center>
+
+            <!-- Dialog de Error -->
+            <p:dialog header="Alerta" widgetVar="dlg" modal="true" closable="false" draggable="false" resizable="false">
+                <h:outputText value="Ocurrió un error, comunicarse a soporte técnico" />
+                <p:separator />
+                <center>
+                    <p:commandButton value="Aceptar" onclick="PF('dlg').hide();" />
+                </center>
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

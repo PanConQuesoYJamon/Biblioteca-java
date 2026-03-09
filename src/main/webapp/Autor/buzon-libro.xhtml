@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Buzón de Libros</title>
+        <f:metadata>
+            <f:event type="preRenderView" listener="#{buzonLibroMB.loadData()}"/>
+        </f:metadata>
+        
+        <style>
+            .menu-container {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                border-bottom: 1px solid #ccc;
+                background-color: #f5f5f5;
+            }
+
+            .menu-container > div {
+                flex: 1;
+                text-align: center;
+                padding: 10px 0;
+                border-right: 1px solid #ccc;
+            }
+
+            .menu-container > div:last-child {
+                border-right: none;
+            }
+        </style>
+        
+    </h:head>
+    <h:body>
+        <h:form>
+                <!-- Incluir el menú -->
+            <div class="menu-container">
+                <div><ui:include src="/Templates/menu.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_c.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_e.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_g.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_l.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_p.xhtml" /></div>
+            </div>
+
+            <!-- Tabla de libros -->
+            <div class="card">
+                <p:dataTable var="libro" value="#{buzonLibroMB.libros}" style="width: 100%;">
+                    
+                    <!-- Columna: ID Libro -->
+                    <p:column headerText="ID Libro">
+                        <h:outputText value="#{libro.idLibro}" />
+                    </p:column>
+                    
+                    <!-- Columna: Título -->
+                    <p:column headerText="Título">
+                        <h:outputText value="#{libro.titulo}" />
+                    </p:column>
+                    
+                    <!-- Columna: Año de Publicación -->
+                    <p:column headerText="Año de Publicación">
+                        <h:outputText value="#{libro.anioPublicacion}">
+                            <f:convertDateTime type="date" pattern="yyyy" />
+                        </h:outputText>
+                    </p:column>
+                    
+                    <!-- Columna: Estado -->
+                    <p:column headerText="Estado">
+                        <h:outputText value="#{libro.estado}" />
+                    </p:column>
+                    
+                    <!-- Columna: ISBN -->
+                    <p:column headerText="ISBN">
+                        <h:outputText value="#{libro.isbn}" />
+                    </p:column>
+                    
+                    <!-- Columna: Ejemplares -->
+                    <p:column headerText="Ejemplares">
+                        <h:outputText value="#{libro.numeroEjemplares}" />
+                    </p:column>
+                    
+                    <!-- Columna: ID Autor -->
+                    <p:column headerText="ID Autor">
+                        <h:outputText value="#{libro.idAutor.nombre}" />
+                    </p:column>
+                    
+                    <!-- Columna: ID Editorial -->
+                    <p:column headerText="ID Editorial">
+                        <h:outputText value="#{libro.idEditorial.nombre}" />
+                    </p:column>
+                    
+                    <!-- Columna: ID Género -->
+                    <p:column headerText="ID Género">
+                        <h:outputText value="#{libro.idGenero.descripcion}" />
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:form>
+    </h:body>
+</html>

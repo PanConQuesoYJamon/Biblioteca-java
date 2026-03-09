@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Listado de Clientes</title>
+        
+        <f:metadata>
+            <f:event type="preRenderView" listener="#{buzonClienteMB.loadData()}"/>
+        </f:metadata>
+
+        <style>
+            .menu-container {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                border-bottom: 1px solid #ccc;
+                background-color: #f5f5f5;
+            }
+
+            .menu-container > div {
+                flex: 1;
+                text-align: center;
+                padding: 10px 0;
+                border-right: 1px solid #ccc;
+            }
+
+            .menu-container > div:last-child {
+                border-right: none;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <h:form>
+                <!-- Incluir el menú -->
+            <div class="menu-container">
+                <div><ui:include src="/Templates/menu.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_c.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_e.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_g.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_l.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_p.xhtml" /></div>
+            </div>
+                
+            <!-- Tabla de clientes -->
+            <div class="card">
+                <p:dataTable var="cliente" value="#{buzonClienteMB.clientes}" style="width: 100%;">
+                    
+                    <!-- Columna: Nombre -->
+                    <p:column headerText="Nombre">
+                        <h:outputText value="#{cliente.nombre}" />
+                    </p:column>
+
+                    <!-- Columna: Apellido -->
+                    <p:column headerText="Apellido">
+                        <h:outputText value="#{cliente.apellido}" />
+                    </p:column>
+                    
+                    <!-- Columna: Dirección -->
+                    <p:column headerText="Dirección">
+                        <h:outputText value="#{cliente.direccion}" />
+                    </p:column>
+                    
+                    <!-- Columna: Correo -->
+                    <p:column headerText="Correo">
+                        <h:outputText value="#{cliente.email}" />
+                    </p:column>
+                    
+                    <!-- Columna: DPI -->
+                    <p:column headerText="DPI">
+                        <h:outputText value="#{cliente.dpi}" />
+                    </p:column>
+                    
+                    <!-- Columna: Teléfono -->
+                    <p:column headerText="Teléfono">
+                        <h:outputText value="#{cliente.telefono}" />
+                    </p:column>
+                    
+                    <!-- Columna: Fecha de Registro -->
+                    <p:column headerText="Fecha de Registro">
+                        <h:outputText value="#{cliente.fechaRegistro}">
+                            <f:convertDateTime type="date" timeZone="CST" pattern="dd-MM-yyyy" />
+                        </h:outputText>
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:form>
+    </h:body>
+</html>
+                 

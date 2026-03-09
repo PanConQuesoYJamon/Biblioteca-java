@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Registro de Préstamos</title>
+        
+        <style>
+            .menu-container {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                border-bottom: 1px solid #ccc;
+                background-color: #f5f5f5;
+            }
+
+            .menu-container > div {
+                flex: 1;
+                text-align: center;
+                padding: 10px 0;
+                border-right: 1px solid #ccc;
+            }
+
+            .menu-container > div:last-child {
+                border-right: none;
+            }
+        </style>
+        
+        <f:metadata>
+            <f:event type="preRenderView" listener="#{prestamoMB.loadData()}"/>
+            <f:metadata>
+    <f:event type="preRenderView" listener="#{buzonLibroMB.loadData()}" />
+    <f:event type="preRenderView" listener="#{buzonClienteMB.loadData()}" />
+</f:metadata>
+
+        </f:metadata>
+    </h:head>
+    <h:body>
+        <h:form>
+            <!-- Incluir el menú -->
+            <div class="menu-container">
+                <div><ui:include src="/Templates/menu.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_c.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_e.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_g.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_l.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_p.xhtml" /></div>
+            </div>
+                
+            <center>
+                <p:panelGrid>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Estado" />
+                        </p:column>
+                        <p:column>
+                            <p:inputText value="#{prestamoMB.prestamo.estado}" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Fecha Préstamo" />
+                        </p:column>
+                        <p:column>
+                            <p:calendar value="#{prestamoMB.prestamo.fechaPrestamo}" 
+                                        pattern="dd/MM/yyyy" size="20" 
+                                        locale="es" navigator="true" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Fecha Devolución" />
+                        </p:column>
+                        <p:column>
+                            <p:calendar value="#{prestamoMB.prestamo.fechaDevolucion}" 
+                                        pattern="dd/MM/yyyy" size="20" 
+                                        locale="es" navigator="true" />
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel  value="Cliente"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu value="#{prestamoMB.prestamo.idCliente}" converter="omnifaces.SelectItemsConverter">
+    <f:selectItem itemLabel="Seleccione un cliente" itemValue="#{null}" noSelectionOption="true" />
+    <f:selectItems value="#{buzonClienteMB.clientes}" var="cliente" 
+                   itemLabel="#{cliente.nombre}" itemValue="#{cliente}" />
+</p:selectOneMenu>
+
+
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel  value="Libro"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="libro" value="#{prestamoMB.prestamo.idLibro}" converter="omnifaces.SelectItemsConverter">
+    <f:selectItem itemLabel="Seleccione un libro" itemValue="#{null}" noSelectionOption="true" />
+    <f:selectItems value="#{buzonLibroMB.libros}" var="libro" 
+                   itemLabel="#{libro.titulo}" itemValue="#{libro}" />
+</p:selectOneMenu>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:commandButton id="b_guardar" value="Guardar" 
+                                             action="#{prestamoMB.addPrestamo()}" 
+                                             style="width: 100px;" update="@all" />
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </center>
+            
+            <p:dialog header="Alerta" widgetVar="dlg" modal="true" 
+                      closable="false" draggable="false" resizable="false">
+                <h:outputText value="Ocurrió un error, comunicarse a soporte técnico" />
+                <p:separator />
+                <center>
+                    <p:commandButton value="Aceptar" onclick="PF('dlg').hide();" />
+                </center>
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

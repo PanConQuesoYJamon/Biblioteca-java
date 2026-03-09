@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Libro</title>
+        
+        <style>
+            .menu-container {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                border-bottom: 1px solid #ccc;
+                background-color: #f5f5f5;
+            }
+
+            .menu-container > div {
+                flex: 1;
+                text-align: center;
+                padding: 10px 0;
+                border-right: 1px solid #ccc;
+            }
+
+            .menu-container > div:last-child {
+                border-right: none;
+            }
+        </style>
+        
+        <f:metadata>
+            <f:event type="preRenderView" listener="#{libroMB.loadData()}"/> 
+           <f:event type="preRenderView" listener="#{buzonGeneroMB.loadData()}"/>
+            <f:event type="preRenderView" listener="#{generoMB.loadData()}"/>
+            <f:event type="preRenderView" listener="#{buzonAutorMB.loadData()}"/>
+            <f:event type="preRenderView" listener="#{autorMB.loadData()}"/>
+            <f:event type="preRenderView" listener="#{buzonEditorialMB.loadData()}"/>
+            <f:event type="preRenderView" listener="#{editorialMB.loadData()}"/>
+                        
+
+        </f:metadata>
+        
+    </h:head>
+    <h:body> 
+        <h:form>
+                <!-- Incluir el menú -->
+            <div class="menu-container">
+                <div><ui:include src="/Templates/menu.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_c.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_e.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_g.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_l.xhtml" /></div>
+                <div><ui:include src="/Templates/menu_p.xhtml" /></div>
+            </div>
+                
+            <center>
+            <p:panelGrid>                
+                <p:row>
+                    <p:column>
+                        <p:outputLabel value="Título"/>
+                    </p:column>
+                    <p:column>
+                        <p:inputText value="#{libroMB.libro.titulo}"/>
+                    </p:column>
+                </p:row>
+                <p:row>
+                    <p:column>
+                        <p:outputLabel value="ISBN"/>
+                    </p:column>
+                    <p:column>
+                        <p:inputText value="#{libroMB.libro.isbn}"/>
+                    </p:column>
+                </p:row>
+                <p:row>
+                    <p:column>
+                        <p:outputLabel value="Número de Ejemplares"/>
+                    </p:column>
+                    <p:column>
+                        <p:inputText value="#{libroMB.libro.numeroEjemplares}"/>
+                    </p:column>
+                </p:row>
+                <p:row>
+                    <p:column>
+                        <p:outputLabel value="Año de Publicación"/>
+                    </p:column>
+                    <p:column>
+                        <p:calendar value="#{libroMB.libro.anioPublicacion}" pattern="dd/MM/yyyy" size="20" placeholder="(Año)" locale="es" navigator="true" style="font-size: 12px !important;"/>
+                    </p:column>
+                </p:row>
+                <p:row>
+                    <p:column>
+                        <p:outputLabel value="Estado"/>
+                    </p:column>
+                    <p:column>
+                        <p:inputText value="#{libroMB.libro.estado}"/>
+                    </p:column>
+                </p:row>
+                <p:row>
+                    <p:column>                
+             <p:outputLabel for="autor" value="Autor"/>
+                    <p:column> 
+            <p:selectOneMenu id="autor" value="#{libroMB.libro.idAutor}" converter="omnifaces.SelectItemsConverter">
+                    <f:selectItem itemLabel="Seleccione un autor" itemValue="#{null}" noSelectionOption="true"/>
+                    <f:selectItems value="#{buzonAutorMB.autores}" 
+                   var="autor" 
+                   itemLabel="#{autor.nombre}" 
+                   itemValue="#{autor}"/> <!-- Pasar el objeto completo -->
+            </p:selectOneMenu>
+                    </p:column>
+                </p:column>
+                </p:row>
+                
+               <p:row>
+                    <p:column>  
+                         <p:outputLabel for="editorial" value="Editorial"/>
+                         <p:column> 
+                <p:selectOneMenu id="editorial" value="#{libroMB.libro.idEditorial}" converter="omnifaces.SelectItemsConverter">
+                    <f:selectItem itemLabel="Seleccione una editorial" itemValue="#{null}" noSelectionOption="true"/>
+                    <f:selectItems value="#{buzonEditorialMB.editoriales}" 
+                   var="editorial" 
+                   itemLabel="#{editorial.nombre}" 
+                   itemValue="#{editorial}"/> <!-- Pasar el objeto completo -->
+                </p:selectOneMenu>
+                         </p:column>
+                    </p:column>
+                </p:row>            
+                                                                                            
+                <p:row>
+                    <p:column>    
+                         <p:outputLabel for="genero" value="Genero"/>
+                         <p:column>
+                    <p:selectOneMenu id="genero" value="#{libroMB.libro.idGenero}" converter="omnifaces.SelectItemsConverter">
+                        <f:selectItem itemLabel="Seleccione un género" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{buzonGeneroMB.generos}" 
+                   var="genero" 
+                   itemLabel="#{genero.descripcion}" 
+                   itemValue="#{genero}"/> <!-- Pasar el objeto completo -->
+                    </p:selectOneMenu>
+                        </p:column>
+                    </p:column>
+                    
+                </p:row>          
+                <p:row>
+                    <p:column>
+                        <p:commandButton id="b_guardar" value="Guardar" 
+                        action="#{libroMB.addLibro()}" style="width: 100px;" 
+                        update="@all"/>
+                    </p:column>
+                </p:row>
+            </p:panelGrid>
+            </center>
+            
+           <p:dialog header="Alerta" widgetVar="dlg" modal="true" closable="false" draggable="false" resizable="false">
+                <h:outputText value="Ocurrió un error, comunicarse a soporte técnico" />
+                <p:separator />
+                <center>
+                    <p:commandButton value="Aceptar" onclick="PF('dlg').hide();" />
+                </center>
+           </p:dialog>
+            
+        </h:form>
+    </h:body>
+</html>
