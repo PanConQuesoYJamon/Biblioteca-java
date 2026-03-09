@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+    <h:head>
+        <title>Bilbioteca</title>
+        <style>
+            .menu-container {
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+                border-bottom: 1px solid #ccc;
+                background-color: #f5f5f5;
+            }
+
+            .menu-container > div {
+                flex: 1;
+                text-align: center;
+                padding: 10px 0;
+                border-right: 1px solid #ccc;
+            }
+
+            .menu-container > div:last-child {
+                border-right: none;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="menu-container">
+            <div><ui:include src="/Templates/menu.xhtml" /></div>
+            <div><ui:include src="/Templates/menu_c.xhtml" /></div>
+            <div><ui:include src="/Templates/menu_e.xhtml" /></div>
+            <div><ui:include src="/Templates/menu_g.xhtml" /></div>
+            <div><ui:include src="/Templates/menu_l.xhtml" /></div>
+            <div><ui:include src="/Templates/menu_p.xhtml" /></div>
+        </div>
+
+        <h1>Bienvenido</h1>
+        <p>Sistema de Biblioteca</p>
+    </h:body>
+</html>
